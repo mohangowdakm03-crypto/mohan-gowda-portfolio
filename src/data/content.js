@@ -108,6 +108,33 @@ export const PORTFOLIO_DATA = {
       github: "https://github.com/mohangowdakm03-crypto/Vidya-Setu"
     }
   ],
+  publishedPapers: [
+    {
+      title: "AgentLens: Post-Hoc LLM Agent Trace Auditor",
+      conference: "SURF 2026 · International Conference on Sustainable Urban Development, Resource Conservation, Food Security and Futuristic Technological Trends",
+      institution: "Bearys Institute of Technology & Bearys Enviro-Architecture Design School, Innoli, Mangalore",
+      summary: "Detects silent execution failures in autonomous LLM agents from raw execution logs—without SDK instrumentation or internal scratchpads. AgentLens maps intent trajectories with Sentence-BERT (all-MiniLM-L6-v2), pinpoints drift and scope violations using the PELT changepoint algorithm and a spaCy tool-scope arbiter, and performs root-cause attribution and counterfactual prompt repair locally via a 4-bit QLoRA fine-tuned Mistral-7B model.",
+      highlights: [
+        { value: "96.43%", label: "Trace Detection Accuracy (300-trace benchmark)" },
+        { value: "92.86%", label: "Deviation Recall" },
+        { value: "100.0%", label: "Scope-Creep Precision & 0 False Alarms" },
+        { value: "8.6s", label: "Local Runtime (100% JSON & Diff Adherence)" },
+        { value: "Up to 68%", label: "Wasted Inference Tokens Saved" }
+      ],
+      keywords: [
+        "Large Language Models",
+        "Autonomous Agents",
+        "Post-Hoc Auditing",
+        "Semantic Drift Detection",
+        "Causal Attribution",
+        "Counterfactual Prompt Rewriting",
+        "Changepoint Detection",
+        "Resource Conservation"
+      ],
+      publishedLink: "", // Add published paper URL here later
+      certificateLink: "" // Add presenter certificate URL here later
+    }
+  ],
   contact: {
     email: "mohangowdakm03@gmail.com",
     github: "https://github.com/mohangowdakm03-crypto/",

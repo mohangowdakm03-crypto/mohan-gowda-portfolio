@@ -246,6 +246,63 @@
   border-color: var(--foreground);
 }
 
+.linkPending {
+  opacity: 0.65;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+  cursor: not-allowed;
+}
+
+.linkPending:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Published Papers */
+.papersList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.paperMeta {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.paperHighlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.paperHighlightItem {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paperHighlightValue {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.paperHighlightLabel {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1.35;
+}
+
 /* Contact */
 .contactWrapper {
   text-align: center;

@@ -143,6 +143,80 @@ export default function ClientPage() {
           </div>
         </section>
 
+        {/* PUBLISHED PAPERS SECTION */}
+        <section id="papers" className={domStyles.section}>
+          <div className={domStyles.contentWrapper}>
+            <h2 className={domStyles.heading}>Published Papers</h2>
+            <div className={domStyles.papersList}>
+              {PORTFOLIO_DATA.publishedPapers.map((paper, idx) => (
+                <article key={idx} className={domStyles.projectCard}>
+                  <h3 className={domStyles.projectTitle}>{paper.title}</h3>
+                  {(paper.conference || paper.institution) && (
+                    <div className={domStyles.paperMeta}>
+                      {paper.conference && <div>{paper.conference}</div>}
+                      {paper.institution && <div>{paper.institution}</div>}
+                    </div>
+                  )}
+                  <p className={domStyles.projectDesc}>{paper.summary}</p>
+                  {paper.highlights && paper.highlights.length > 0 && (
+                    <div className={domStyles.paperHighlights}>
+                      {paper.highlights.map((item, i) => (
+                        <div key={i} className={domStyles.paperHighlightItem}>
+                          <span className={domStyles.paperHighlightValue}>{item.value}</span>
+                          <span className={domStyles.paperHighlightLabel}>{item.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {paper.keywords && paper.keywords.length > 0 && (
+                    <div className={domStyles.projectTech}>
+                      {paper.keywords.map((keyword, i) => (
+                        <span key={i} className={domStyles.projectTechItem}>{keyword}</span>
+                      ))}
+                    </div>
+                  )}
+                  <div className={domStyles.projectLinks}>
+                    {[
+                      {
+                        url: paper.publishedLink,
+                        label: 'Published Link',
+                        pendingLabel: 'Published Link (Coming Soon)',
+                        pendingHash: '#published-link-pending',
+                        title: 'View Published Paper',
+                        pendingTitle: 'Published link will be added soon',
+                      },
+                      {
+                        url: paper.certificateLink,
+                        label: 'Presenter Certificate',
+                        pendingLabel: 'Presenter Certificate (Coming Soon)',
+                        pendingHash: '#presenter-certificate-pending',
+                        title: 'View Presenter Certificate',
+                        pendingTitle: 'Presenter certificate will be added soon',
+                      },
+                    ].map((resource, i) => {
+                      const hasUrl = Boolean(resource.url);
+                      return (
+                        <a
+                          key={i}
+                          href={hasUrl ? resource.url : resource.pendingHash}
+                          target={hasUrl ? '_blank' : undefined}
+                          rel={hasUrl ? 'noopener noreferrer' : undefined}
+                          onClick={hasUrl ? undefined : (e) => e.preventDefault()}
+                          aria-disabled={!hasUrl}
+                          className={`${domStyles.link} ${!hasUrl ? domStyles.linkPending : ''}`}
+                          title={hasUrl ? resource.title : resource.pendingTitle}
+                        >
+                          {hasUrl ? resource.label : resource.pendingLabel}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CONTACT SECTION */}
         <section id="contact" className={domStyles.section}>
           <div className={`${domStyles.contentWrapper} ${domStyles.contactWrapper}`}>
