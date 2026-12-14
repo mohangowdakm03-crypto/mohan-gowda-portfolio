@@ -111,38 +111,6 @@ export default function ClientPage() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
-        <section id="projects" className={domStyles.section}>
-          <div className={domStyles.contentWrapper}>
-            <h2 className={domStyles.heading}>Engineered Systems</h2>
-            <div className={domStyles.projectsGrid}>
-              {PORTFOLIO_DATA.projects.map((project, idx) => (
-                <div key={idx} className={domStyles.projectCard}>
-                  <h3 className={domStyles.projectTitle}>{project.title}</h3>
-                  <p className={domStyles.projectDesc}>{project.description}</p>
-                  <div className={domStyles.projectTech}>
-                    {project.techStack.map((tech, i) => (
-                      <span key={i} className={domStyles.projectTechItem}>{tech}</span>
-                    ))}
-                  </div>
-                  <div className={domStyles.projectLinks}>
-                    {project.links ? (
-                      project.links.map((linkItem, i) => (
-                        <a key={i} href={linkItem.url} target="_blank" rel="noopener noreferrer" className={domStyles.link}>
-                          {linkItem.label}
-                        </a>
-                      ))
-                    ) : (
-                      project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className={domStyles.link}>View Deployment</a>
-                    )}
-                    {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className={domStyles.link}>Source Code</a>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* PUBLISHED PAPERS SECTION */}
         <section id="papers" className={domStyles.section}>
           <div className={domStyles.contentWrapper}>
@@ -212,6 +180,38 @@ export default function ClientPage() {
                     })}
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PROJECTS SECTION */}
+        <section id="projects" className={domStyles.section}>
+          <div className={domStyles.contentWrapper}>
+            <h2 className={domStyles.heading}>Engineered Systems</h2>
+            <div className={domStyles.projectsGrid}>
+              {PORTFOLIO_DATA.projects.map((project, idx) => (
+                <div key={idx} className={domStyles.projectCard}>
+                  <h3 className={domStyles.projectTitle}>{project.title}</h3>
+                  <p className={domStyles.projectDesc}>{project.description}</p>
+                  <div className={domStyles.projectTech}>
+                    {project.techStack.map((tech, i) => (
+                      <span key={i} className={domStyles.projectTechItem}>{tech}</span>
+                    ))}
+                  </div>
+                  <div className={domStyles.projectLinks}>
+                    {project.links ? (
+                      project.links.map((linkItem, i) => (
+                        <a key={i} href={linkItem.url} target="_blank" rel="noopener noreferrer" className={domStyles.link}>
+                          {linkItem.label}
+                        </a>
+                      ))
+                    ) : (
+                      project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className={domStyles.link}>View Deployment</a>
+                    )}
+                    {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className={domStyles.link}>Source Code</a>}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
